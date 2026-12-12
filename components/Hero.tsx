@@ -13,7 +13,7 @@ export default function Hero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="brand-flow brand-surface relative overflow-hidden text-navy">
+    <section className="brand-flow relative bg-[#faf8f3] overflow-hidden text-navy">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-70">
         <div className="absolute -left-28 top-28 h-72 w-72 rounded-full border border-orange/[0.10]" />
         <div className="absolute -left-8 top-48 h-36 w-36 rounded-full border border-orange/[0.08]" />
@@ -26,7 +26,7 @@ export default function Hero() {
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="mb-6 text-[0.82rem] font-semibold uppercase tracking-[0.22em] text-orange md:text-sm">
+          <p className="mb-6 text-[0.82rem] font-semibold uppercase tracking-[0.22em] text-[#795008] md:text-sm">
             Wij regelen. Jij gaat verder.
           </p>
           <h1 className="max-w-4xl font-display text-[3.35rem] font-normal leading-[0.92] tracking-[-0.055em] sm:text-6xl md:text-7xl lg:text-[4.85rem]">
@@ -37,11 +37,11 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <a href="#intake" className="group inline-flex min-h-16 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#b36f00] to-[#d3920f] px-8 py-4 text-base font-semibold text-white shadow-[0_16px_36px_rgba(169,104,0,0.24)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_44px_rgba(169,104,0,0.28)]">
+            <a href="#intake" className="group inline-flex min-h-16 items-center justify-center gap-3 rounded-full bg-[#dca72d] px-8 py-4 text-base font-semibold text-[#191919] shadow-[0_10px_24px_rgba(121,80,8,0.16)] transition hover:-translate-y-0.5 hover:bg-[#e6b747] hover:shadow-[0_14px_28px_rgba(121,80,8,0.20)]">
               Ontvang een prijsindicatie
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
-            <a href={WHATSAPP_HREF} target="_blank" rel="noreferrer" className="inline-flex min-h-16 items-center justify-center gap-3 rounded-full border border-orange/55 bg-white/90 px-7 py-4 text-base font-semibold text-navy shadow-sm transition hover:border-orange hover:bg-[#fffaf0]">
+            <a href={WHATSAPP_HREF} target="_blank" rel="noreferrer" className="inline-flex min-h-16 items-center justify-center gap-3 rounded-full border border-[#d2cabd] bg-white px-7 py-4 text-base font-semibold text-navy shadow-sm transition hover:border-[#795008] hover:bg-[#f5f0e7]">
               <MessageCircle className="h-5 w-5" />
               Stel een vraag via WhatsApp
             </a>
