@@ -76,22 +76,27 @@ function getEstimate(data: IntakeData): Estimate {
   return { label: "Meerdaagse opdracht", price: "vanaf €2.195 incl. btw", amount: 2195 };
 }
 
-export default function Contact() {
-  const [step, setStep] = useState(0);
-  const [data, setData] = useState<IntakeData>(EMPTY);
+type ContactProps = { initialRoute?: keyof typeof ROUTE_CONTEXT };
+
+export default function Contact({ initialRoute }: ContactProps = {}) {
+  const initialContext = initialRoute ? ROUTE_CONTEXT[initialRoute] : null;
+  const [step, setStep] = useState(initialContext ? 1 : 0);
+  const [data, setData] = useState<IntakeData>(() =>
+    initialContext ? { ...EMPTY, situation: initialContext.situation, type: initialContext.type ?? "" } : EMPTY
+  );
   const [photos, setPhotos] = useState<IntakePhoto[]>([]);
   const [photoBusy, setPhotoBusy] = useState(false);
   const [photoError, setPhotoError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [context, setContext] = useState<Context | null>(null);
+  const [context, setContext] = useState<Context | null>(initialContext);
   const submissionId = useRef(crypto.randomUUID());
   const started = useRef(false);
   const estimate = getEstimate(data);
 
   useEffect(() => {
-    let route = ROUTE_CONTEXT[window.location.pathname] || null;
+    let route = initialContext ?? ROUTE_CONTEXT[window.location.pathname] ?? null;
     const problem = sessionStorage.getItem("oplevermeester_intake_context");
     if (problem) {
       try {
@@ -115,7 +120,7 @@ export default function Contact() {
       setData((c) => ({ ...c, situation: route!.situation, type: route!.type || c.type }));
       setStep(1);
     }
-  }, []);
+  }, [initialContext]);
 
   function start() {
     if (!started.current) {
