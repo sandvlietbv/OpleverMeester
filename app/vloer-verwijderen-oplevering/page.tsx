@@ -4,7 +4,7 @@ import Contact from "@/components/Contact";
 import CompactHeader from "@/components/CompactHeader";
 
 export const metadata: Metadata = {
-  title: "Vloer verwijderen voor oplevering | OpleverMeester",
+  title: "Vloer verwijderen voor oplevering",
   description: "Vloer, tapijt of andere afwerking verwijderen voor oplevering? OpleverMeester kan dit meenemen als onderdeel van het opleverklaar maken van de woning.",
   alternates: { canonical: "/vloer-verwijderen-oplevering" },
 };
