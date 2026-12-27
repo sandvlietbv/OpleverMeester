@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Contact from "@/components/Contact";
+import ServiceContact from "@/components/ServiceContact";
 import VisualProof from "@/components/VisualProof";
 import CompactHeader from "@/components/CompactHeader";
 
@@ -21,31 +22,10 @@ export const metadata: Metadata = {
   },
 };
 
-const JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Huis leeghalen na overlijden",
-  serviceType: "Woning leeghalen en opleverklaar maken na overlijden",
-  provider: {
-    "@type": "LocalBusiness",
-    name: "OpleverMeester",
-    url: "https://oplevermeester.nl",
-  },
-  areaServed: [
-    { "@type": "AdministrativeArea", name: "Groningen" },
-    { "@type": "AdministrativeArea", name: "Friesland" },
-    { "@type": "AdministrativeArea", name: "Drenthe" },
-  ],
-  url: "https://oplevermeester.nl/huis-leeghalen-na-overlijden",
-};
-
 export default function HuisLeeghalenNaOverlijdenPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
-      />
+
 
       <CompactHeader />
 
@@ -166,6 +146,7 @@ export default function HuisLeeghalenNaOverlijdenPage() {
           </div>
         </section>
 
+        <ServiceContact name="Woningontruiming na overlijden" path="/huis-leeghalen-na-overlijden" description="Praktische hulp bij woningontruiming, afvoer en afgesproken oplevering na overlijden." prompt="Wilt u weten wat er nodig is om een woning na overlijden op te leveren? Deel de plaats, termijn en wat er bewaard moet blijven." />
         <Contact />
       </main>
 

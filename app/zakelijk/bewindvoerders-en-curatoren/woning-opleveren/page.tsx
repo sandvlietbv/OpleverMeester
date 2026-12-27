@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Contact from "@/components/Contact";
+import ServiceContact from "@/components/ServiceContact";
 import OpleverpuntenPlan from "@/components/OpleverpuntenPlan";
 import BewindvoerderProblemRoute from "@/components/BewindvoerderProblemRoute";
 import CompactHeader from "@/components/CompactHeader";
@@ -37,6 +38,7 @@ export default function Page() {
       <OpleverpuntenPlan />
       <section className="bg-white py-12 md:py-16"><div className="container-om max-w-5xl"><details className="rounded-om border border-surface-mid p-6"><summary className="cursor-pointer font-display text-xl font-semibold text-navy">Checklist: wat maakt een dossier sneller uitvoerbaar?</summary><div className="mt-6 grid gap-3">{checklist.map((item, index) => <div key={item} className="flex gap-4 rounded-om bg-surface-light p-4"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy font-semibold text-white">{index + 1}</span><p className="pt-1 leading-relaxed text-navy">{item}</p></div>)}</div></details></div></section>
       <section className="bg-navy py-12 text-white"><div className="container-om max-w-4xl"><h2 className="font-display text-2xl font-semibold">Eerst duidelijkheid, daarna uitvoering.</h2><p className="mt-3 max-w-2xl leading-relaxed text-white/75">OpleverMeester neemt geen juridische beslissingen namens de bewindvoerder of andere bevoegde betrokkenen. Wij richten ons op het praktisch organiseren en uitvoeren van de afgesproken oplevering.</p></div></section>
+      <ServiceContact name="Woning opleveren voor bewindvoerders" path="/zakelijk/bewindvoerders-en-curatoren/woning-opleveren" description="Praktische ondersteuning bij het leeghalen en opleveren van een woning, op basis van afspraken met bevoegde betrokkenen." prompt="Bespreek eerst adresregio, de deadline, gewenste eindstaat en wie bevoegd is. Stuur geen gevoelige clientgegevens via het algemene formulier." />
       <Contact />
     </main>
   </>;

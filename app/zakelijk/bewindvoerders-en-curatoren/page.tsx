@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Contact from "@/components/Contact";
+import ServiceContact from "@/components/ServiceContact";
 import VisualProof from "@/components/VisualProof";
 import CompactHeader from "@/components/CompactHeader";
 
@@ -19,6 +20,7 @@ export default function Page() {
       <section className="bg-white py-16 md:py-20"><div className="container-om grid gap-8 md:grid-cols-3">{[["Dossiergericht starten","We brengen adres, toegang, contactpersonen, termijn en bijzondere aandachtspunten eerst helder in kaart."],["Uitvoering bundelen","We bundelen leeghalen, afvoer, schoonmaak en afgesproken herstelpunten in één uitvoeringsopdracht."],["Duidelijke afstemming","We leggen scope, planning en prijs vast voordat werkzaamheden starten."]].map(([t,b])=><div key={t} className="rounded-om border border-surface-mid p-6"><h2 className="font-display text-xl font-semibold text-navy">{t}</h2><p className="mt-2 text-sm leading-relaxed text-muted">{b}</p></div>)}</div></section>
       <section className="bg-surface-light py-16 md:py-20"><div className="container-om max-w-4xl"><h2 className="font-display text-3xl font-semibold text-navy">Heeft u al een woning, inspectierapport of sleuteltermijn?</h2><p className="mt-4 leading-relaxed text-muted">Gebruik onze praktische route om te bepalen welke informatie nodig is bij een woning die leeg moet, openstaande opleverpunten, achterblijvende inboedel of een naderende sleuteloverdracht.</p><Link href="/zakelijk/bewindvoerders-en-curatoren/woning-opleveren" className="mt-6 inline-block font-semibold text-orange">Naar de praktische opleverroute →</Link></div></section>
       <section className="bg-white py-16 md:py-20"><div className="container-om max-w-4xl"><h2 className="font-display text-3xl font-semibold text-navy">Duidelijke uitvoering per dossier.</h2><p className="mt-4 leading-relaxed text-muted">We leggen vooraf vast wat onderdeel is van de opdracht, welke eindstaat is afgesproken, wie toegang regelt en wanneer de ruimte gereed moet zijn. Foto&apos;s, terugkoppeling of rapportage nemen we mee wanneer dat onderdeel is van de gemaakte afspraak.</p></div></section>
+      <ServiceContact name="Woningontruiming voor bewindvoerders en curatoren" path="/zakelijk/bewindvoerders-en-curatoren" description="Praktische woningontruiming, afvoer, schoonmaak en afgesproken opleverpunten op basis van het dossier." prompt="Heeft u een woning die leeg moet, een inspectierapport of een sleuteltermijn? Bespreek de praktische opdracht zonder gevoelige dossiergegevens." />
       <Contact />
     </main>
   </>;
